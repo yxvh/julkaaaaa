@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cwel</title>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="particles-js"></div>
+
+    <div id="lock-screen" class="container">
+        <div class="header">
+            <span class="heart-icon">♡</span>
+            <h2>odblokuj swuj ajfon</h2>
+        </div>
+        <div class="pin-display" id="pin-display">
+            <div class="pin-box"></div>
+            <div class="pin-box"></div>
+            <div class="pin-box"></div>
+            <div class="pin-box"></div>
+        </div>
+        <div class="keypad">
+            <button class="key" data-key="1">1</button>
+            <button class="key" data-key="2">2</button>
+            <button class="key" data-key="3">3</button>
+            <button class="key" data-key="4">4</button>
+            <button class="key" data-key="5">5</button>
+            <button class="key" data-key="6">6</button>
+            <button class="key" data-key="7">7</button>
+            <button class="key" data-key="8">8</button>
+            <button class="key" data-key="9">9</button>
+            <button class="key transparent" data-key="delete">⌫</button>
+            <button class="key" data-key="0">0</button>
+            <button class="key lock-button" data-key="enter">
+                <span class="lock-icon">🔒</span>
+            </button>
+        </div>
+        <p id="message"></p>
+    </div>
+
+    <div id="main-content" class="container">
+        <h1>no hej piękności 💕</h1>
+        
+        <div class="main-buttons">
+            <button class="nav-button" onclick="loadContent('love_letter.html', this)">
+                ❤️ list
+            </button>
+            <button class="nav-button" onclick="loadContent('music.html', this)">
+                🎵 nutki
+            </button>
+            <button class="nav-button" onclick="loadContent('notes.html', this)">
+                📝 slownik
+            </button>
+            <button class="nav-button" onclick="loadContent('gallery_slider.html', this)">
+                🖼️ galeria
+            </button>
+        </div>
+        
+        <hr>
+
+        <div id="content-container">
+            </div>
+
+    </div>
+
+    <script src="script.js" defer></script> 
+</body>
+</html>

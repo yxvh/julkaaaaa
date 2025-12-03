@@ -1,0 +1,477 @@
+/* --- 1. RESET, TŁO I KONTROLKI WARSTW --- */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    
+    /* LOGIKA CENTROWANIA */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+
+    /* TŁO: JEDNOLITY KOLOR (Z CodePen - widoczny pod particles.js) */
+    background-color: #033769 !important; 
+    background-image: none !important;
+    animation: none !important;
+}
+
+/* --- KLUCZOWY STYL DLA PARTICLES.JS (MUSI BYĆ W index.html!) --- */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1; /* Umieszcza pod Pin Padem */
+    
+    background-color: transparent; 
+    background-image: none;
+    animation: none;
+}
+
+/* --- USUNIĘTE BLOKI TŁA/ANIMACJI --- */
+body.nyan-theme {}
+@keyframes gradientShift {}
+@keyframes nyanFly {}
+@keyframes starsMove {}
+
+/* --- 2. GŁÓWNE KONTENERY STRUKTURY --- */
+.container {
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+}
+
+#lock-screen {
+    position: relative; 
+    z-index: 1000;
+    max-width: 400px;
+    width: 90%;
+    
+    /* KLUCZOWE: CAŁKOWICIE PRZEZROCZYSTY KONTENER PIN PADU */
+    background: none; 
+    box-shadow: none; 
+    border-radius: 25px;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    backdrop-filter: none; 
+    -webkit-backdrop-filter: none;
+    border: none;
+}
+
+#lock-screen[style*="display: none"] {
+    pointer-events: none;
+}
+
+#main-content {
+    color: white;
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%); 
+    display: none;
+    width: 100%;
+    max-width: 800px; 
+    padding: 50px 20px 20px 20px;
+    box-sizing: border-box;
+
+    /* KLUCZOWE: Całkowicie przezroczyste tło, ale z rozmyciem */
+    background: none; /* Zmienione z rgba(255, 255, 255, 0.2) */
+    backdrop-filter: blur(5px); /* Zostawiamy delikatne rozmycie */
+    -webkit-backdrop-filter: blur(5px);
+    border-radius: 20px;
+    margin-top: 50px;
+    margin-bottom: 50px; 
+    border: none; /* Usuwamy obramowanie */
+}
+
+
+/* --- 3. STYLAŻ PIN PADU I PRZYCISKÓW (PRZEZROCZYSTE KÓŁKA) --- */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.heart-icon {
+    font-size: 45px;
+    color: #e68ce3;
+    display: block;
+    line-height: 1;
+    text-shadow: 0 0 10px rgba(230, 140, 227, 0.3);
+}
+
+h2 {
+    /* Poprzedni kolor był za ciemny na ciemnym tle, dlatego się zlewał. */
+    color: #e68ce3; /* Jasny róż/fiolet, który używamy dla serc i akcentów */
+    margin-top: 10px;
+    font-size: 1.8em;
+    font-weight: 600; 
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5); /* Zostawiamy cień dla lepszej czytelności */
+}
+.pin-display {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.pin-box {
+    width: 25px;
+    height: 35px;
+    border-bottom: 3px solid #e68ce3;
+    background-color: transparent; /* Przezroczyste tło */
+    transition: all 0.2s ease-in-out;
+}
+
+.pin-box.filled {
+    background-color: #ebebeb;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    border-bottom: none;
+    transform: scale(1.1);
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    width: 100%;
+}
+
+.key {
+    background-color: transparent; /* KLUCZOWE: Kółka są przezroczyste */
+    color: #e68ce3; /* Jasny kolor cyfr na ciemnym tle */
+    border: 2px solid rgba(255, 255, 255, 0.4); /* Białe, półprzezroczyste obramowanie */
+    border-radius: 50%;
+    font-size: 26px;
+    font-weight: bold;
+    cursor: pointer;
+    aspect-ratio: 1 / 1;
+    transition: all 0.2s ease-in-out;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: none; /* Bez cienia */
+}
+
+.key:hover {
+    background-color: rgba(255, 255, 255, 0.2); /* Lekkie podświetlenie przy najechaniu */
+    transform: scale(1.05);
+}
+
+.key:active {
+    background-color: #e68ce3;
+    color: white;
+    transform: scale(0.95);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) inset;
+}
+
+.lock-button {
+    /* KLUCZOWE: Całkowicie przezroczyste tło */
+    background-color: transparent; 
+    color: white; /* Upewniamy się, że ikona jest biała */
+    border: 2px solid rgba(255, 255, 255, 0.4); /* Białe, półprzezroczyste obramowanie */
+}
+
+.lock-button:hover {
+    /* Lekkie podświetlenie przy najechaniu */
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+.lock-button .lock-icon {
+    font-size: 22px;
+}
+
+.transparent {
+    background-color: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.4); /* Dodajemy subtelne białe obramowanie */
+    box-shadow: none;
+    color: white; /* Używamy białego koloru ikony na ciemnym tle */
+}
+.transparent:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* --- 4. STYLAŻ GŁÓWNEJ TREŚCI I NAWIGACJI --- */
+h1 {
+    color: white; /* Ustawiamy biały kolor (lub użyj #e68ce3 jeśli wolisz) */
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.2em;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+.main-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.nav-button {
+    background-color: rgba(255, 255, 255, 0.1); /* Bardziej przezroczyste */
+    color: white; 
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Delikatniejsze obramowanie */
+    border-radius: 25px;
+    padding: 12px 25px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    min-width: 130px;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+.nav-button:hover, .nav-button.active {
+    background-color: rgba(255, 255, 255, 0.3); /* Podświetlenie przy najechaniu */
+    color: white;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, rgba(156, 39, 176, 0), rgba(230, 140, 227, 0.75), rgba(156, 39, 176, 0));
+    width: 80%;
+    margin: 30px auto;
+}
+
+/* --- Sekcje Treści (z efektem rozmycia) --- */
+.content-section {
+    background-color: rgba(255, 255, 255, 0.5);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    margin-top: 25px;
+    color: white;
+    display: block; 
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.active-section {
+    display: block;
+}
+
+/* --- 5. STYLE SPECYFICZNE DLA PODSTRON --- */
+
+.letter-toggle {
+    color: #e68ce3; 
+    cursor: pointer;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.letter-toggle:hover {
+    text-decoration: underline;
+    color: white;
+}
+
+.click-hint {
+    font-size: 0.8em;
+    color: #e68ce3;
+    font-weight: bold;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+    100% { opacity: 0.5; transform: scale(1); }
+}
+
+.hidden-content {
+    display: none; 
+    padding: 20px;
+    border: none; 
+    border-radius: 15px;
+    line-height: 1.8; /* Zwiększyłem line-height dla lepszej czytelności */
+    
+    /* KLUCZOWA ZMIANA */
+    font-weight: 600; 
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5); /* Dodatkowy cień dla widoczności */
+    
+    background-color: transparent; 
+    box-shadow: none;
+    
+    color: white;
+}
+.hidden-content p {
+    margin-bottom: 15px;
+    color: white;
+}
+
+.hidden-content .signature {
+    text-align: right;
+    font-style: italic;
+    font-weight: bold;
+    margin-top: 30px;
+    color: #e68ce3;
+}
+
+.note-item {
+    background-color: rgba(255, 255, 255, 0.1);
+    margin-bottom: 15px;
+    padding: 5px 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.note-toggle {
+    color: #e68ce3;
+    cursor: pointer;
+    font-size: 1.2em;
+    margin: 10px 0;
+    transition: color 0.2s;
+    font-weight: 600;
+}
+
+.note-toggle:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.note-content {
+    display: none; 
+    padding: 10px 0 15px 15px;
+    border-left: 3px solid #e68ce3;
+    margin-bottom: 0;
+    color: white;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.slider-container {
+    position: relative;
+    max-width: 600px; 
+    margin: 0 auto; 
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: none; /* KLUCZOWE: Usuwamy cień */
+    background-color: transparent; /* KLUCZOWE: Całkowicie przezroczyste tło */
+}
+
+.slider-wrapper {
+    display: flex; 
+    transition: transform 0.4s ease-in-out;
+}
+
+.slide {
+    min-width: 100%; 
+    box-sizing: border-box;
+    text-align: center;
+    display: flex; 
+    flex-direction: column; 
+    justify-content: flex-start; 
+    align-items: center; 
+    position: relative;
+    padding-bottom: 50px; 
+}
+
+.slide.active {
+    display: flex; 
+}
+
+.slider-image {
+    width: 100%;
+    max-height: 500px; 
+    object-fit: contain; 
+    display: block;
+}
+
+.slide-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: transparent; /* KLUCZOWE: Przezroczyste tło opisu */
+    color: white; /* Biały tekst dla lepszej widoczności */
+    padding: 10px 15px;
+    text-align: center;
+    font-size: 1.1em;
+    font-weight: 600;
+    opacity: 1; 
+    transition: none; 
+    box-sizing: border-box;
+    margin: 0;
+    /* Możesz dodać lekki cień pod tekstem, jeśli jest słabo widoczny: */
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5); 
+}
+
+.prev-btn, .next-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    padding: 16px;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: none;
+    z-index: 10;
+}
+
+.prev-btn:hover, .next-btn:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.prev-btn {
+    left: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+.next-btn {
+    right: 0;
+    border-radius: 3px 3px 3px 0;
+}
+
+.slider-dots {
+    text-align: center;
+    padding: 10px 0;
+    background-color: transparent; /* KLUCZOWE: Przezroczyste tło kropek */
+}
+
+.dot {
+    cursor: pointer;
+    height: 12px;
+    width: 12px;
+    margin: 0 4px;
+    background-color: #e68ce3;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.6s ease;
+}
+
+.dot.active, .dot:hover {
+    background-color: white;
+}
+#message {
+    text-align: center;
+    color: #e68ce3; /* Jasny, różowy kolor dla lepszej widoczności */
+    font-size: 1em;
+    font-weight: bold;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+}
